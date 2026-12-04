@@ -227,38 +227,17 @@ def _():
     return [S(tray), S(line(12, 14.6, 12, 3.75)), S(polyline([(8.4, 7.35), (12, 3.75), (15.6, 7.35)]))]
 
 
-def _arrowhead(ex, ey, dirx, diry, size=3.3, spread=45):
-    """Open arrowhead at (ex, ey) pointing along (dirx, diry)."""
-    l = math.hypot(dirx, diry)
-    dx, dy = -dirx / l, -diry / l
-    out = []
-    pts = []
-    for s in (spread, -spread):
-        a = math.radians(s)
-        rx = dx * math.cos(a) - dy * math.sin(a)
-        ry = dx * math.sin(a) + dy * math.cos(a)
-        pts.append((ex + rx * size, ey + ry * size))
-    return polyline([pts[0], (ex, ey), pts[1]])
-
-
-REFRESH = dict(cx=12.0, cy=12.25, r=7.6, a0=22.0, a1=316.0)
-
-
-def _refresh_arc():
-    g = REFRESH
-    return arc(g["cx"], g["cy"], g["r"], g["a0"], g["a1"])
-
-
-def _refresh_head(size=3.5, spread=45):
-    g = REFRESH
-    ex, ey = pt_on(g["cx"], g["cy"], g["r"], g["a1"])
-    t = math.radians(g["a1"])
-    return _arrowhead(ex, ey, -math.sin(t), math.cos(t), size=size, spread=spread)
+# Drawn like replay, mirrored: a clockwise loop from 3 o'clock round to the top, a short
+# straight tail, then a symmetric chevron pointing right (12-04: the old square corner head
+# read as a bracket and blurred at 18-20 px).
+REFRESH = dict(cx=12.0, cy=12.5, r=6.75)
 
 
 @icon("refresh", "nav", "刷新 / 重新扫描", replaces=["Icons.Rounded.Refresh"])
 def _():
-    return [S(_refresh_arc()), S(_refresh_head())]
+    g = REFRESH
+    loop = arc(g["cx"], g["cy"], g["r"], 0, 270) + [L(15.4, 5.75)]
+    return [S(loop), S(polyline([(13, 3.35), (15.4, 5.75), (13, 8.15)]))]
 
 
 @icon("undo", "nav", "撤销", replaces=["Icons.AutoMirrored.Rounded.Undo"])
